@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Alabi — Data Analyst &amp; BI Trainer</title>
+<meta name="description" content="Daniel Alabi is a Data Analyst and Business Intelligence Trainer in Lagos, Nigeria, working in Excel, Power BI, SQL, Python and Tableau.">
+<link rel="icon" href="assets/logo-badge.jpg" type="image/jpeg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<!-- Tutorials section styles (self-contained; you can move this into css/style.css later) -->
+<style>
+  .tutorials{background:#0b1f3a;color:#e8eef7;padding:clamp(56px,8vw,96px) 0;scroll-margin-top:72px}
+  .tutorials .section-title{color:#fff}
+  .tutorials .section-lede{color:#b8c7dd;max-width:60ch}
+  .tut-filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px}
+  .tut-filter{font:inherit;font-size:.9rem;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#dbe5f3;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .tut-filter:hover{border-color:var(--orange,#f26a21);color:#fff}
+  .tut-filter.is-active{background:var(--orange,#f26a21);border-color:var(--orange,#f26a21);color:#fff}
+  .tut-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+  .tut-card{background:#112b4d;border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .tut-card:hover{transform:translateY(-3px);border-color:rgba(242,106,33,.6)}
+  .tut-card[hidden]{display:none}
+  .tut-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:linear-gradient(135deg,#17386a,#0b1f3a) center/cover no-repeat;color:#fff}
+  .tut-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,31,58,.55),transparent 55%)}
+  .tut-play{position:absolute;z-index:1;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--orange,#f26a21);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .2s}
+  .tut-thumb:hover .tut-play,.tut-thumb:focus-visible .tut-play{transform:scale(1.1)}
+  .tut-play svg{width:22px;height:22px;fill:#fff;margin-left:3px}
+  .tut-duration{position:absolute;z-index:1;right:10px;bottom:10px;font-size:.78rem;font-weight:600;background:rgba(0,0,0,.7);padding:3px 8px;border-radius:6px}
+  .tut-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+  .tut-tag{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orange,#f26a21)}
+  .tut-body h3{margin:0;font-size:1.1rem;line-height:1.35;color:#fff}
+  .tut-body p{margin:0;font-size:.93rem;line-height:1.55;color:#b8c7dd}
+  .tut-level{font-size:.8rem;color:#8fa4c4}
+  .tut-download{align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.28);padding:8px 14px;border-radius:8px;transition:background .2s,border-color .2s}
+  .tut-download:hover,.tut-download:focus-visible{background:var(--orange,#f26a21);border-color:var(--orange,#f26a21)}
+  .tut-download svg{width:15px;height:15px}
+  .tut-empty{margin-top:24px;color:#b8c7dd}
+  .tut-more{margin-top:32px}
+  .tut-more .btn{display:inline-block}
+
+  .tut-modal{width:min(920px,94vw);padding:0;border:0;border-radius:14px;background:#000;overflow:hidden}
+  .tut-modal::backdrop{background:rgba(5,12,25,.82)}
+  .tut-modal__bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;background:#0b1f3a;color:#fff}
+  .tut-modal__title{font-weight:600;font-size:1rem}
+  .tut-modal__close{font:inherit;font-size:1.6rem;line-height:1;background:none;border:0;color:#fff;cursor:pointer;padding:0 6px}
+  .tut-modal__stage{aspect-ratio:16/9;background:#000;display:grid;place-items:center}
+  .tut-modal__stage video,.tut-modal__stage iframe{width:100%;height:100%;border:0;display:block}
+  .tut-modal__msg{color:#cbd6e6;padding:24px;text-align:center}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span class="brand-text">Daniel Alabi<em>Data &amp; BI</em></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#tutorials">Tutorials</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-ghost" href="assets/Alabi_Daniel_CV.pdf" download>Resume</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+
+      <div class="hero-copy">
+        <p class="hero-kicker">Data Analyst &amp; Business Intelligence Trainer — Lagos, Nigeria</p>
+        <h1>I turn scattered numbers into dashboards people actually use.</h1>
+        <p class="hero-lede">
+          I clean, model and visualise data in Excel, Power BI, SQL, Python and Tableau —
+          then teach other people how to do the same. Currently training the next
+          cohort of analysts at Digital Banana Technology.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">See my projects</a>
+          <a href="assets/Alabi_Daniel_CV.pdf" download class="btn btn-outline">Download CV</a>
+        </div>
+
+        <dl class="hero-stats">
+          <div>
+            <dt>Core tools</dt>
+            <dd>5</dd>
+          </div>
+          <div>
+            <dt>Projects shipped</dt>
+            <dd>7+</dd>
+          </div>
+          <div>
+            <dt>Learners trained</dt>
+            <dd>50+</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="dash-panel">
+          <div class="dash-panel__head">
+            <span class="dash-dot"></span>
+            <span class="dash-dot"></span>
+            <span class="dash-dot"></span>
+            <span class="dash-panel__title">revenue_by_region.pbix</span>
+          </div>
+
+          <div class="dash-panel__body">
+            <div class="dash-kpi-row">
+              <div class="dash-kpi">
+                <span class="dash-kpi__label">Total revenue</span>
+                <span class="dash-kpi__value" data-count-to="482" data-prefix="₦" data-suffix="M">0</span>
+                <span class="dash-kpi__delta up">+18.4%</span>
+              </div>
+              <div class="dash-kpi">
+                <span class="dash-kpi__label">Active customers</span>
+                <span class="dash-kpi__value" data-count-to="2140">0</span>
+                <span class="dash-kpi__delta up">+6.1%</span>
+              </div>
+            </div>
+
+            <svg class="dash-bars" viewBox="0 0 320 120" preserveAspectRatio="none">
+              <line x1="0" y1="30" x2="320" y2="30" class="grid-line"></line>
+              <line x1="0" y1="60" x2="320" y2="60" class="grid-line"></line>
+              <line x1="0" y1="90" x2="320" y2="90" class="grid-line"></line>
+              <rect class="bar bar-1" x="14"  y="70" width="26" height="50"></rect>
+              <rect class="bar bar-2" x="58"  y="46" width="26" height="74"></rect>
+              <rect class="bar bar-3" x="102" y="58" width="26" height="62"></rect>
+              <rect class="bar bar-4" x="146" y="20" width="26" height="100"></rect>
+              <rect class="bar bar-5" x="190" y="38" width="26" height="82"></rect>
+              <rect class="bar bar-6" x="234" y="8"  width="26" height="112"></rect>
+              <rect class="bar bar-7" x="278" y="26" width="26" height="94"></rect>
+              <polyline class="trend-line" points="27,64 71,40 115,52 159,14 203,32 247,4 291,20"></polyline>
+            </svg>
+
+            <div class="dash-legend">
+              <span><i style="background:var(--orange)"></i>This quarter</span>
+              <span><i style="background:var(--navy-mid)"></i>Trend</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="badge-chip">
+          <img src="assets/logo-badge.jpg" alt="Dan the Analyst logo mark">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="wrap about-inner">
+      <div class="about-media">
+        <img src="assets/profile.jpeg" alt="Portrait of Daniel Alabi" width="420" height="560">
+        <div class="about-media__tag">Based in Lagos, Nigeria</div>
+      </div>
+
+      <div class="about-copy">
+        <h2 class="section-title">About</h2>
+        <p>
+          I'm a data analyst and statistics student who likes finding the story a
+          spreadsheet is trying to tell. Most of my week is split between building
+          dashboards and reports for real business questions, and teaching learners
+          at Digital Banana Technology how to do the same — from their first pivot
+          table to their first end-to-end Power BI project.
+        </p>
+        <p>
+          Before analytics, I spent time reconciling accounts in logistics finance
+          and managing bookings on the Amadeus reservation system — work that
+          taught me to be exact with numbers long before I ever opened Power BI.
+          That background shows up in how I work now: I'd rather double-check a
+          number than ship a dashboard that looks good but is wrong.
+        </p>
+
+        <ul class="about-facts">
+          <li><span>Currently</span>Data Analysis &amp; BI Instructor, Digital Banana Technology</li>
+          <li><span>Studying</span>B.Sc. Statistics, University of Lagos (expected 2028)</li>
+          <li><span>Languages</span>English, Yoruba, Ebira</li>
+          <li><span>Focus</span>Dashboards, data cleaning, and teaching analytics clearly</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOLKIT ============ -->
+  <section class="toolkit" id="toolkit">
+    <div class="wrap">
+      <h2 class="section-title">Toolkit</h2>
+      <p class="section-lede">The tools I use daily to get from raw data to a decision — and the ones I teach.</p>
+
+      <div class="toolkit-grid">
+
+        <div class="toolkit-group">
+          <h3>Analytics &amp; BI</h3>
+          <ul class="skill-bars">
+            <li>
+              <div class="skill-bars__label"><span>Power BI</span><span>Advanced</span></div>
+              <div class="skill-bars__track"><div class="skill-bars__fill" style="--fill:92%"></div></div>
+            </li>
+            <li>
+              <div class="skill-bars__label"><span>Microsoft Excel</span><span>Advanced</span></div>
+              <div class="skill-bars__track"><div class="skill-bars__fill" style="--fill:90%"></div></div>
+            </li>
+            <li>
+              <div class="skill-bars__label"><span>SQL</span><span>Advanced</span></div>
+              <div class="skill-bars__track"><div class="skill-bars__fill" style="--fill:85%"></div></div>
+            </li>
+            <li>
+              <div class="skill-bars__label"><span>Tableau</span><span>Proficient</span></div>
+              <div class="skill-bars__track"><div class="skill-bars__fill" style="--fill:75%"></div></div>
+            </li>
+            <li>
+              <div class="skill-bars__label"><span>Python</span><span>Proficient</span></div>
+              <div class="skill-bars__track"><div class="skill-bars__fill" style="--fill:72%"></div></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="toolkit-group">
+          <h3>Data work</h3>
+          <ul class="tag-list">
+            <li>Data cleaning</li>
+            <li>Data modelling</li>
+            <li>Dashboard development</li>
+            <li>KPI reporting</li>
+            <li>Descriptive statistics</li>
+            <li>Inferential statistics</li>
+            <li>Data visualisation</li>
+          </ul>
+
+          <h3>Training &amp; facilitation</h3>
+          <ul class="tag-list">
+            <li>Curriculum design</li>
+            <li>Hands-on workshops</li>
+            <li>Assessment design</li>
+            <li>Mentoring</li>
+            <li>Portfolio coaching</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="experience" id="experience">
+    <div class="wrap">
+      <h2 class="section-title">Experience</h2>
+
+      <ol class="timeline">
+        <li class="timeline-item">
+          <div class="timeline-item__when">Oct 2025 – Present</div>
+          <div class="timeline-item__card">
+            <h3>Data Analysis / Business Intelligence Instructor</h3>
+            <p class="timeline-item__org">Digital Banana Technology · Lagos</p>
+            <ul>
+              <li>Deliver hands-on training in Data Analysis, Power BI, Excel, SQL, Python and BI concepts.</li>
+              <li>Guide learners through practical projects covering cleaning, modelling, visualisation and dashboards.</li>
+              <li>Build teaching materials, exercises and assessments aligned with clear learning objectives.</li>
+              <li>Support learners with portfolio building and real-world problem-solving.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-item__when">Jun 2024 – Aug 2025</div>
+          <div class="timeline-item__card">
+            <h3>Finance Department — Account Reconciliation</h3>
+            <p class="timeline-item__org">UUL United Logistics Nigeria Limited · Lagos</p>
+            <ul>
+              <li>Reconciled financial data to support accurate, complete reporting.</li>
+              <li>Performed data-entry validation and transaction verification.</li>
+              <li>Maintained clean, organised financial datasets for reliable reporting.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-item__when">May 2019 – May 2023</div>
+          <div class="timeline-item__card">
+            <h3>Reservation Officer</h3>
+            <p class="timeline-item__org">Royal Divine Links Travels &amp; Tours Ltd. · Lagos</p>
+            <ul>
+              <li>Managed flight and accommodation bookings using the Amadeus system.</li>
+              <li>Maintained accurate travel data for reporting and customer analysis.</li>
+              <li>Supported customer satisfaction through efficient, accurate service.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-lede">A selection of analysis and dashboard work. Filter by tool.</p>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter projects by tool">
+        <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="powerbi" role="tab" aria-selected="false">Power BI</button>
+        <button class="filter-btn" data-filter="excel" role="tab" aria-selected="false">Excel</button>
+        <button class="filter-btn" data-filter="sql" role="tab" aria-selected="false">SQL</button>
+        <button class="filter-btn" data-filter="tableau" role="tab" aria-selected="false">Tableau</button>
+        <button class="filter-btn" data-filter="python" role="tab" aria-selected="false">Python</button>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+
+        <article class="project-card" data-tools="powerbi">
+          <div class="project-card__icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <line x1="10" y1="54" x2="54" y2="54" class="ic-axis"/>
+              <rect x="14" y="34" width="8" height="20" class="ic-fill"/>
+              <rect x="28" y="22" width="8" height="32" class="ic-fill ic-accent"/>
+              <rect x="42" y="12" width="8" height="42" class="ic-fill"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <span class="project-card__tag">Power BI</span>
+            <h3>Sales Performance Dashboard</h3>
+            <p>Analysed sales trends, revenue distribution and product performance; built an interactive dashboard tracking KPIs across regions and time periods.</p>
+            <ul class="project-card__meta">
+              <li>Revenue &amp; margin trend</li>
+              <li>Regional breakdown</li>
+              <li>Product performance</li>
+            </ul>
+            <a class="project-card__download" href="assets/downloads/sales-performance-dashboard.zip" download>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.6M4.6 6.7 8 10.1l3.4-3.4M2.5 12.5h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download full project
+            </a>
+            <p class="project-card__download-note">Includes the Power BI file, source data and a short write-up of findings and recommendations.</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-tools="excel powerbi">
+          <div class="project-card__icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="20" class="ic-ring"/>
+              <path d="M32 12 A20 20 0 0 1 50 32" class="ic-arc ic-accent"/>
+              <path d="M50 32 A20 20 0 0 1 38 50.7" class="ic-arc"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <span class="project-card__tag">Excel · Power BI</span>
+            <h3>Customer Loyalty Program Analysis</h3>
+            <p>Examined how a marketing campaign affected customer retention and loyalty, and turned the findings into recommendations for future engagement.</p>
+            <ul class="project-card__meta">
+              <li>Retention cohorts</li>
+              <li>Campaign ROI</li>
+              <li>Engagement insights</li>
+            </ul>
+            <a class="project-card__download" href="assets/downloads/customer-loyalty-program-analysis.zip" download>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.6M4.6 6.7 8 10.1l3.4-3.4M2.5 12.5h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download full project
+            </a>
+            <p class="project-card__download-note">Includes the Excel and Power BI workbooks, campaign data and retention findings.</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-tools="powerbi">
+          <div class="project-card__icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <line x1="6" y1="50" x2="58" y2="50" class="ic-axis"/>
+              <line x1="6" y1="50" x2="6" y2="10" class="ic-axis"/>
+              <polyline points="6,42 18,30 30,34 42,16 54,12" class="ic-line ic-accent"/>
+              <circle cx="18" cy="30" r="2.4" class="ic-dot"/>
+              <circle cx="42" cy="16" r="2.4" class="ic-dot"/>
+              <circle cx="54" cy="12" r="2.4" class="ic-dot"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <span class="project-card__tag">Power BI</span>
+            <h3>AdventureWorks Sales Analysis</h3>
+            <p>Tracked sales, revenue, profit and returns across regions; compared product-level trends, identified high-value customers and explored forecasting.</p>
+            <ul class="project-card__meta">
+              <li>Regional comparison</li>
+              <li>High-value customers</li>
+              <li>Forecast exploration</li>
+            </ul>
+            <a class="project-card__download" href="assets/downloads/adventureworks-sales-analysis.zip" download>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.6M4.6 6.7 8 10.1l3.4-3.4M2.5 12.5h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download full project
+            </a>
+            <p class="project-card__download-note">Includes the Power BI file, AdventureWorks dataset and a summary of regional and customer insights.</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-tools="tableau excel">
+          <div class="project-card__icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <line x1="8" y1="54" x2="56" y2="54" class="ic-axis"/>
+              <rect x="12" y="40" width="7" height="14" class="ic-fill"/>
+              <rect x="23" y="30" width="7" height="24" class="ic-fill ic-accent"/>
+              <rect x="34" y="36" width="7" height="18" class="ic-fill"/>
+              <rect x="45" y="20" width="7" height="34" class="ic-fill ic-accent"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <span class="project-card__tag">Tableau · Excel</span>
+            <h3>Sales &amp; Shipment Analysis</h3>
+            <p>Analysed sales and shipment data to surface trends, top-selling products and revenue metrics that fed directly into business decisions.</p>
+            <ul class="project-card__meta">
+              <li>Top-selling products</li>
+              <li>Shipment trends</li>
+              <li>Revenue metrics</li>
+            </ul>
+            <a class="project-card__download" href="assets/downloads/sales-shipment-analysis.zip" download>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.6M4.6 6.7 8 10.1l3.4-3.4M2.5 12.5h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download full project
+            </a>
+            <p class="project-card__download-note">Includes the Tableau workbook, Excel data and a write-up of shipment and sales trends.</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-tools="sql">
+          <div class="project-card__icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="8" y="10" width="48" height="44" rx="2" class="ic-ring"/>
+              <line x1="8" y1="24" x2="56" y2="24" class="ic-axis"/>
+              <line x1="8" y1="38" x2="56" y2="38" class="ic-axis"/>
+              <line x1="26" y1="10" x2="26" y2="54" class="ic-axis"/>
+              <line x1="42" y1="10" x2="42" y2="54" class="ic-axis ic-accent"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <span class="project-card__tag">PostgreSQL</span>
+            <h3>Music Store Data Insights</h3>
+            <p>Queried customer spending, popular genres and top-spending customers by region to generate insight for sales and product strategy.</p>
+            <ul class="project-card__meta">
+              <li>Customer spend</li>
+              <li>Genre popularity</li>
+              <li>Regional insight</li>
+            </ul>
+            <a class="project-card__download" href="assets/downloads/music-store-data-insights.zip" download>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.6M4.6 6.7 8 10.1l3.4-3.4M2.5 12.5h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download full project
+            </a>
+            <p class="project-card__download-note">Includes the SQL queries, sample data and a summary of spending and genre insights.</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-tools="sql">
+          <div class="project-card__icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="24" cy="24" r="12" class="ic-ring"/>
+              <circle cx="38" cy="38" r="12" class="ic-ring ic-accent"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <span class="project-card__tag">MySQL</span>
+            <h3>Company Database Querying &amp; Analysis</h3>
+            <p>Queried relational company data with joins, subqueries, filtering and aggregation to investigate records and answer real business questions.</p>
+            <ul class="project-card__meta">
+              <li>Joins &amp; subqueries</li>
+              <li>Aggregated reporting</li>
+              <li>Ad-hoc investigation</li>
+            </ul>
+            <a class="project-card__download" href="assets/downloads/company-database-querying-analysis.zip" download>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.6M4.6 6.7 8 10.1l3.4-3.4M2.5 12.5h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download full project
+            </a>
+            <p class="project-card__download-note">Includes the SQL queries, sample database and a summary of key findings.</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-tools="python">
+          <div class="project-card__icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <line x1="8" y1="12" x2="8" y2="54" class="ic-axis"/>
+              <line x1="8" y1="54" x2="56" y2="54" class="ic-axis"/>
+              <circle cx="16" cy="42" r="2.2" class="ic-dot"/>
+              <circle cx="22" cy="30" r="2.2" class="ic-dot ic-accent"/>
+              <circle cx="28" cy="38" r="2.2" class="ic-dot"/>
+              <circle cx="34" cy="20" r="2.2" class="ic-dot ic-accent"/>
+              <circle cx="40" cy="34" r="2.2" class="ic-dot"/>
+              <circle cx="46" cy="16" r="2.2" class="ic-dot ic-accent"/>
+              <circle cx="52" cy="26" r="2.2" class="ic-dot"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <span class="project-card__tag">Python</span>
+            <h3>HR Data Analysis</h3>
+            <p>Analysed employee data to surface workforce trends, engagement and satisfaction patterns, and key HR metrics for people decisions.</p>
+            <ul class="project-card__meta">
+              <li>Workforce trends</li>
+              <li>Engagement signals</li>
+              <li>HR metrics</li>
+            </ul>
+            <a class="project-card__download" href="assets/downloads/hr-data-analysis.zip" download>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.6M4.6 6.7 8 10.1l3.4-3.4M2.5 12.5h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download full project
+            </a>
+            <p class="project-card__download-note">Includes the Python notebook, HR dataset and a summary of workforce insights.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="project-empty" id="projectEmpty" hidden>No projects with that tool yet — check back soon.</p>
+    </div>
+  </section>
+
+  <!-- ============ TUTORIALS ============ -->
+  <!--
+    HOW TO ADD A VIDEO: copy one <article class="tut-card"> block below and edit it.
+      data-topic   : excel | powerbi | sql | tableau | python  (used by the filter buttons)
+      data-type    : "youtube" -> data-src is the video ID only (best for LONG classes; stream + free)
+                     "drive"   -> data-src is the Google Drive file ID (stream + built-in download)
+                     "file"    -> your own file, e.g. data-src="assets/videos/my-lesson.mp4" (short clips only)
+      data-download: optional link people can use to download the video (any URL: Drive, Dropbox, etc.)
+                     "drive" and "file" cards get a download button automatically.
+                     Use data-download="none" to hide the button.
+      data-poster  : optional thumbnail image (YouTube videos get their thumbnail automatically)
+    Long classes: do NOT put multi-GB MP4s inside this website folder. Stream from YouTube/Drive instead.
+  -->
+  <section class="tutorials" id="tutorials">
+    <div class="wrap">
+      <h2 class="section-title">Tutorials</h2>
+      <p class="section-lede">Short, practical lessons from my classes — from your first pivot table to building a full Power BI dashboard. Pick a tool and press play.</p>
+
+      <div class="tut-filters" role="group" aria-label="Filter tutorials by tool">
+        <button class="tut-filter is-active" type="button" data-tut-filter="all" aria-pressed="true">All</button>
+        <button class="tut-filter" type="button" data-tut-filter="excel" aria-pressed="false">Excel</button>
+        <button class="tut-filter" type="button" data-tut-filter="powerbi" aria-pressed="false">Power BI</button>
+        <button class="tut-filter" type="button" data-tut-filter="sql" aria-pressed="false">SQL</button>
+        <button class="tut-filter" type="button" data-tut-filter="tableau" aria-pressed="false">Tableau</button>
+        <button class="tut-filter" type="button" data-tut-filter="python" aria-pressed="false">Python</button>
+      </div>
+
+      <div class="tut-grid" id="tutGrid">
+
+        <!-- SAMPLE 1 — replace with your own video -->
+        <article class="tut-card" data-topic="excel" data-type="file" data-src="assets/videos/excel-pivot-tables.mp4" data-poster="">
+          <button class="tut-thumb" type="button" aria-label="Play: Pivot Tables for Beginners">
+            <span class="tut-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+            <span class="tut-duration">12:30</span>
+          </button>
+          <div class="tut-body">
+            <span class="tut-tag">Excel</span>
+            <h3>Pivot Tables for Beginners</h3>
+            <p>Summarise thousands of rows in seconds: build, filter and format your first pivot table step by step.</p>
+            <span class="tut-level">Beginner</span>
+          </div>
+        </article>
+
+        <!-- SAMPLE 2 — replace with your own video -->
+        <article class="tut-card" data-topic="powerbi" data-type="file" data-src="assets/videos/powerbi-first-dashboard.mp4" data-poster="">
+          <button class="tut-thumb" type="button" aria-label="Play: Build Your First Power BI Dashboard">
+            <span class="tut-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+            <span class="tut-duration">24:10</span>
+          </button>
+          <div class="tut-body">
+            <span class="tut-tag">Power BI</span>
+            <h3>Build Your First Power BI Dashboard</h3>
+            <p>Import data, clean it in Power Query, add KPIs and visuals, and publish a clean, interactive report.</p>
+            <span class="tut-level">Beginner</span>
+          </div>
+        </article>
+
+        <!-- SAMPLE 3 — replace with your own video. For YouTube use: data-type="youtube" data-src="VIDEO_ID" -->
+        <article class="tut-card" data-topic="sql" data-type="file" data-src="assets/videos/sql-joins-explained.mp4" data-poster="">
+          <button class="tut-thumb" type="button" aria-label="Play: SQL Joins Explained">
+            <span class="tut-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+            <span class="tut-duration">15:45</span>
+          </button>
+          <div class="tut-body">
+            <span class="tut-tag">SQL</span>
+            <h3>SQL Joins Explained</h3>
+            <p>INNER, LEFT, RIGHT and FULL joins with simple examples, so you know exactly which one to reach for.</p>
+            <span class="tut-level">Intermediate</span>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="tut-empty" id="tutEmpty" hidden>No tutorials for that tool yet — more are on the way.</p>
+
+      <div class="tut-more">
+        <!-- Optional: link to your YouTube channel. Replace the # with your channel URL, or delete this block. -->
+        <a class="btn btn-outline" href="#" target="_blank" rel="noopener">More on my YouTube channel</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video player popup -->
+  <dialog class="tut-modal" id="tutModal" aria-label="Tutorial video player">
+    <div class="tut-modal__bar">
+      <span class="tut-modal__title" id="tutModalTitle"></span>
+      <button class="tut-modal__close" id="tutModalClose" type="button" aria-label="Close video">&times;</button>
+    </div>
+    <div class="tut-modal__stage" id="tutStage"></div>
+  </dialog>
+
+  <!-- ============ CREDENTIALS ============ -->
+  <section class="credentials" id="credentials">
+    <div class="wrap credentials-inner">
+      <div>
+        <h2 class="section-title">Education</h2>
+        <ul class="cred-list">
+          <li>
+            <h3>B.Sc. Statistics <span>(In Progress)</span></h3>
+            <p>University of Lagos, Nigeria</p>
+            <p class="cred-date">Oct 2024 – Expected 2028</p>
+          </li>
+          <li>
+            <h3>National Diploma in Statistics</h3>
+            <p>Yaba College of Technology, Lagos · CGPA 3.32</p>
+            <p class="cred-date">2021 – 2023</p>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="section-title">Certifications</h2>
+        <ul class="cred-list">
+          <li>
+            <h3>Data Analytics &amp; Business Intelligence Diploma</h3>
+            <p>Digital Banana Technology</p>
+            <p class="cred-date">2024</p>
+          </li>
+          <li>
+            <h3>Amadeus PNR &amp; Fare Certificate</h3>
+            <p>GDS Training</p>
+            <p class="cred-date">2019</p>
+          </li>
+          <li>
+            <h3>Airline Ticketing &amp; Tourism Diploma</h3>
+            <p>Universal School of Aviation</p>
+            <p class="cred-date">2018</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <div class="contact-intro">
+        <h2 class="section-title">Let's work together</h2>
+        <p>
+          Have a dataset that needs a story, a dashboard that needs building, or a
+          team that needs to learn analytics? I'd like to hear about it.
+        </p>
+
+        <ul class="contact-details">
+          <li>
+            <span>Email</span>
+            <a href="mailto:alabi753@gmail.com">alabi753@gmail.com</a>
+          </li>
+          <li>
+            <span>Phone</span>
+            <a href="tel:+2348185953916">0818 595 3916</a>
+          </li>
+          <li>
+            <span>Phone</span>
+            <a href="tel:+2347025775916">0702 577 5092</a>
+          </li>
+          <li>
+            <span>LinkedIn</span>
+            <a href="https://linkedin.com/in/daniel-alabi-34171228" target="_blank" rel="noopener">linkedin.com/in/daniel-alabi-34171228</a>
+          </li>
+          <li>
+            <span>Location</span>
+            <span>Lagos, Nigeria</span>
+          </li>
+        </ul>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required autocomplete="name">
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+        <div class="form-row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send message</button>
+        <p class="form-note" id="formNote">This opens your email app with the message filled in.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a href="#top" class="brand brand--footer">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span class="brand-text">Daniel Alabi<em>Data &amp; BI</em></span>
+    </a>
+    <p>&copy; <span id="year"></span> Daniel Alabi. Built with data, curiosity, and a little too much coffee.</p>
+    <a href="#top" class="back-to-top">Back to top</a>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+
+<script>
+(function () {
+  var grid = document.getElementById('tutGrid');
+  if (!grid) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.tut-card'));
+  var filters = document.querySelectorAll('[data-tut-filter]');
+  var empty = document.getElementById('tutEmpty');
+  var modal = document.getElementById('tutModal');
+  var stage = document.getElementById('tutStage');
+  var titleEl = document.getElementById('tutModalTitle');
+  var closeBtn = document.getElementById('tutModalClose');
+
+  // Thumbnails: use data-poster if given, otherwise YouTube's automatic thumbnail
+  cards.forEach(function (card) {
+    var thumb = card.querySelector('.tut-thumb');
+    var poster = card.getAttribute('data-poster');
+    if (poster) {
+      thumb.style.backgroundImage = 'url("' + poster + '")';
+    } else if (card.getAttribute('data-type') === 'youtube') {
+      thumb.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + card.getAttribute('data-src') + '/hqdefault.jpg")';
+    }
+  });
+
+  // Download buttons
+  var dlIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.6M4.6 6.7 8 10.1l3.4-3.4M2.5 12.5h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  cards.forEach(function (card) {
+    var type = card.getAttribute('data-type');
+    var src = card.getAttribute('data-src');
+    var dl = card.getAttribute('data-download');
+    if (dl === 'none') return;
+    if (!dl) {
+      if (type === 'drive') dl = 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(src);
+      else if (type === 'file') dl = src;
+    }
+    if (!dl) return;
+    var a = document.createElement('a');
+    a.className = 'tut-download';
+    a.href = dl;
+    a.setAttribute('download', '');
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.innerHTML = dlIcon + 'Download video';
+    card.querySelector('.tut-body').appendChild(a);
+  });
+
+  // Filtering
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-tut-filter');
+      filters.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = f === 'all' || card.getAttribute('data-topic').split(' ').indexOf(f) !== -1;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      empty.hidden = shown !== 0;
+    });
+  });
+
+  // Player
+  function openVideo(card) {
+    var type = card.getAttribute('data-type');
+    var src = card.getAttribute('data-src');
+    titleEl.textContent = card.querySelector('h3').textContent;
+    stage.innerHTML = '';
+
+    if (type === 'youtube') {
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(src) + '?autoplay=1&rel=0';
+      iframe.title = titleEl.textContent;
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      stage.appendChild(iframe);
+    } else if (type === 'drive') {
+      var frame = document.createElement('iframe');
+      frame.src = 'https://drive.google.com/file/d/' + encodeURIComponent(src) + '/preview';
+      frame.title = titleEl.textContent;
+      frame.allow = 'autoplay; fullscreen';
+      frame.allowFullscreen = true;
+      stage.appendChild(frame);
+    } else {
+      var video = document.createElement('video');
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      var poster = card.getAttribute('data-poster');
+      if (poster) video.poster = poster;
+      video.src = src;
+      video.addEventListener('error', function () {
+        stage.innerHTML = '<p class="tut-modal__msg">This video isn\u2019t available yet. Please check back soon.</p>';
+      });
+      stage.appendChild(video);
+    }
+
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
+  }
+
+  function closeVideo() {
+    stage.innerHTML = ''; // stops playback
+    if (typeof modal.close === 'function') modal.close();
+    else modal.removeAttribute('open');
+  }
+
+  cards.forEach(function (card) {
+    card.querySelector('.tut-thumb').addEventListener('click', function () { openVideo(card); });
+  });
+  closeBtn.addEventListener('click', closeVideo);
+  modal.addEventListener('close', function () { stage.innerHTML = ''; });
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeVideo(); });
+})();
+</script>
+</body>
+</html>
